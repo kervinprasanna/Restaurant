@@ -1,144 +1,8 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
 import "./home.css";
 
-const menuItems = [
-  // Starters
-  {
-    id: 1,
-    name: "Chicken 65",
-    category: "Starters",
-    price: 180,
-    type: "non-veg",
-    desc: "Spicy and crispy deep-fried chicken tossed with curry leaves and green chilies.",
-  },
-  {
-    id: 2,
-    name: "Paneer Tikka",
-    category: "Starters",
-    price: 160,
-    type: "veg",
-    desc: "Cottage cheese cubes marinated in tandoori spices and grilled to perfection.",
-  },
-  {
-    id: 3,
-    name: "Crispy Corn",
-    category: "Starters",
-    price: 130,
-    type: "veg",
-    desc: "Crispy fried sweet corn seasoned with pepper, salt, and spices.",
-  },
-  {
-    id: 4,
-    name: "Dragon Chicken",
-    category: "Starters",
-    price: 200,
-    type: "non-veg",
-    desc: "Crunchy chicken strips tossed in a sweet and fiery red sauce with cashews.",
-  },
 
-  // Rice
-  {
-    id: 5,
-    name: "Chicken Biryani",
-    category: "Rice",
-    price: 220,
-    type: "non-veg",
-    desc: "Aromatic basmati rice cooked with tender spiced chicken, served with raita.",
-  },
-  {
-    id: 6,
-    name: "Mutton Biryani",
-    category: "Rice",
-    price: 280,
-    type: "non-veg",
-    desc: "Traditional slow-cooked mutton dum biryani with rich royal flavors.",
-  },
-  {
-    id: 7,
-    name: "Veg Fried Rice",
-    category: "Rice",
-    price: 140,
-    type: "veg",
-    desc: "Wok-tossed long grain rice with fresh crunchy vegetables and spring onions.",
-  },
-  {
-    id: 8,
-    name: "Jeera Rice",
-    category: "Rice",
-    price: 120,
-    type: "veg",
-    desc: "Fragrant basmati rice tempered with ghee, cumin seeds, and mild spices.",
-  },
-
-  // Desserts
-  {
-    id: 9,
-    name: "Gulab Jamun",
-    category: "Desserts",
-    price: 80,
-    type: "veg",
-    desc: "Warm soft milk dumplings soaked in cardamom and rose sugar syrup.",
-  },
-  {
-    id: 10,
-    name: "Chocolate Brownie",
-    category: "Desserts",
-    price: 130,
-    type: "veg",
-    desc: "Rich warm fudge brownie served with melted chocolate sauce.",
-  },
-  // {
-  //   id: 11,
-  //   name: "Rasmalai",
-  //   category: "Desserts",
-  //   price: 90,
-  //   type: "veg",
-  //   desc: "Soft cottage cheese discs soaked in sweetened saffron-cardamom milk.",
-  // },
-  {
-    id: 12,
-    name: "Ice Cream Scoop",
-    category: "Desserts",
-    price: 60,
-    type: "veg",
-    desc: "Choice of chilled Vanilla, Chocolate, or Strawberry scoop.",
-  },
-
-  // Juices
-  {
-    id: 13,
-    name: "Fresh Mango Juice",
-    category: "Juices",
-    price: 70,
-    type: "veg",
-    desc: "Thick and chilled juice made from sweet seasonal mangoes.",
-  },
-  {
-    id: 14,
-    name: "Mint Lime Cooler",
-    category: "Juices",
-    price: 50,
-    type: "veg",
-    desc: "Zesty lime juice crushed with fresh mint leaves and sparkling soda.",
-  },
-  {
-    id: 15,
-    name: "Watermelon Juice",
-    category: "Juices",
-    price: 60,
-    type: "veg",
-    desc: "Freshly cold-pressed sweet watermelon juice served chilled.",
-  },
-  {
-    id: 16,
-    name: "Fresh Orange Juice",
-    category: "Juices",
-    price: 70,
-    type: "veg",
-    desc: "100% natural freshly squeezed orange juice with pulp.",
-  },
-];
 
 const categories = ["All", "Starters", "Rice", "Desserts", "Juices"];
 
@@ -149,6 +13,23 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [cart, setCart] = useState({});
   const tableNumber = tableId || "04";
+
+  const [menuItems, setMenuItems] = useState([]);
+const [loading, setLoading] = useState(true);
+
+useEffect(() => {
+  setLoading(true);
+  fetch("http://127.0.0.1:8000/api/menu/")
+    .then((res) => res.json())
+    .then((data) => {
+      setMenuItems(data);
+      setLoading(false);
+    })
+    .catch((error) => {
+      console.log("Error fetching menu:", error);
+      setLoading(false);
+    });
+}, []);
 
   // Add item to cart
   const addToCart = (id) => {

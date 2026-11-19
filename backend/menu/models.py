@@ -22,6 +22,7 @@ class MenuItem(models.Model):
     price = models.DecimalField(max_digits=8, decimal_places=2)
     food_type = models.CharField(max_length=10, choices=FOOD_TYPE_CHOICES, default='non-veg')
     desc = models.TextField(blank=True, default='')
+    imageUrl = models.URLField(max_length=500, blank=True, default='')
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

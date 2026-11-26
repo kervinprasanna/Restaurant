@@ -32,6 +32,9 @@ const defaultOwnerOrders = [
 ];
 
 export default function OwnerDashboard() {
+  const [activeTab, setActiveTab] = useState ('orders');
+  const [menuItems, setMenuItems] = useState([]);
+  const [newDish, setNewDish] = useState ({name:"",category:"",price:"",available:true});
   const [orders, setOrders] = useState([]);
 
   const loadOrders = () => {
@@ -49,6 +52,10 @@ export default function OwnerDashboard() {
 
   useEffect(() => {
     loadOrders();
+    fetch ("http://127.0.0.1:8000/api/menu/")
+    .then(res=>res.json())
+    .then((data) => setMenuItems(data))
+    .catch(err=>console.log("Error",err));
     const handleStorage = () => loadOrders();
     window.addEventListener('storage', handleStorage);
     return () => window.removeEventListener('storage', handleStorage);
@@ -77,6 +84,40 @@ export default function OwnerDashboard() {
       console.error(e);
     }
   };
+
+  const handleAddDish = (e) => {
+  e.preventDefault();
+  if (!newDish.name || !newDish.price) {
+    return alert('Please enter dish name and price!');
+  }
+
+  fetch('http://127.0.0.1:8000/api/menu/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(newDish),
+  })
+    .then((res) => res.json())
+    .then((createdItem) => {
+      setMenuItems([createdItem, ...menuItems]);
+      setNewDish({ name: '', price: '', category: 'Starters', food_type: 'veg', imageUrl: '', desc: '' });
+      alert('Dish added to menu!');
+    })
+    .catch((err) => console.error('Error adding dish:', err));
+};
+
+const toggleStock = (id, currentStatus) => {
+  fetch(`http://127.0.0.1:8000/api/menu/${id}/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ is_available: !currentStatus }),
+  })
+    .then((res) => res.json())
+    .then((updatedItem) => {
+      // Update that item's status in React state
+      setMenuItems(menuItems.map((item) => (item.id === id ? updatedItem : item)));
+    })
+    .catch((err) => console.error('Error updating stock:', err));
+};
 
   const newOrdersCount = orders.filter((o) => o.orderStatus === 'RECEIVED').length;
   const preparingCount = orders.filter((o) => o.orderStatus === 'PREPARING').length;

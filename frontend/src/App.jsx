@@ -3,7 +3,7 @@ import Home from './pages/Home/home';
 import CustomerCart from './pages/CustomerCart';
 import CustomerOrderTracker from './pages/CustomerOrderTracker';
 import KitchenDashboard from './pages/KitchenDashboard';
-import OwnerDashboard from './pages/OwnerDashboard';
+import OwnerDashboard from './pages/owner/OwnerDashboard';
 
 function App() {
   return (

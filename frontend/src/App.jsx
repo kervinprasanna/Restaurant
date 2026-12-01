@@ -4,11 +4,15 @@ import CustomerCart from './pages/CustomerCart';
 import CustomerOrderTracker from './pages/CustomerOrderTracker';
 import KitchenDashboard from './pages/KitchenDashboard';
 import OwnerDashboard from './pages/owner/OwnerDashboard';
+import SideNav from './pages/sideNav/sideNav';
 
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
+     <div className="app-shell">
+        <SideNav />
+        <div className="app-content">
+            <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/table/:tableId" element={<Home />} />
         <Route path="/place-order" element={<CustomerCart />} />
@@ -17,6 +21,9 @@ function App() {
         <Route path="/kitchen" element={<KitchenDashboard />} />
         <Route path="/owner" element={<OwnerDashboard />} />
       </Routes>
+        </div>
+    
+      </div>
     </BrowserRouter>
   );
 }

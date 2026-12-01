@@ -1,0 +1,94 @@
+/* Wrapper used in App.jsx to put SideNav on left & Page on right */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Common Side Nav */
+.common-sidenav {
+  width: 230px;
+  background-color: #111827;
+  color: #9ca3af;
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  flex-shrink: 0;
+  border-right: 1px solid #1f2937;
+}
+
+.sidenav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px 14px;
+  border-bottom: 1px solid #1f2937;
+  color: #ffffff;
+}
+
+.sidenav-brand h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.sidenav-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #6b7280;
+  padding: 0 10px 6px;
+}
+
+.sidenav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidenav-item {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.sidenav-item:hover {
+  background-color: #1f2937;
+  color: #ffffff;
+}
+
+/* Automatically applied by NavLink on current page */
+.sidenav-item.active {
+  background-color: #0284c7;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Stack on top on mobile screens */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .common-sidenav {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+  .sidenav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import './OwnerDashboard.css';
 
 const defaultOwnerOrders = [
   {
@@ -35,6 +36,7 @@ export default function OwnerDashboard() {
   const [activeTab, setActiveTab] = useState ('orders');
   const [menuItems, setMenuItems] = useState([]);
   const [newDish, setNewDish] = useState ({name:"",category:"",price:"",available:true});
+  const [showAddForm, setShowAddForm] = useState(false);
   const [orders, setOrders] = useState([]);
 
   const loadOrders = () => {
@@ -100,6 +102,7 @@ export default function OwnerDashboard() {
     .then((createdItem) => {
       setMenuItems([createdItem, ...menuItems]);
       setNewDish({ name: '', price: '', category: 'Starters', food_type: 'veg', imageUrl: '', desc: '' });
+      setShowAddForm(false);
       alert('Dish added to menu!');
     })
     .catch((err) => console.error('Error adding dish:', err));
@@ -165,7 +168,122 @@ const toggleStock = (id, currentStatus) => {
         </div>
       </div>
 
+      <div className = "owner-tabs">
+        <button  onClick={() => setActiveTab('orders')}
+    className={`tab-button ${activeTab === 'orders' ? 'active' : ''}`}>
+      🧾 Live Orders & Billing ({orders.length})
+    </button>
+    <button
+    onClick={() => setActiveTab('menu')}
+    className={`tab-button ${activeTab === 'menu' ? 'active' : ''}`}
+  >
+    🍽️ Menu & Stock Management ({menuItems.length})
+  </button>
+      </div>
+      {/* 2. MENU & STOCK MANAGEMENT SECTION */}
+{activeTab === 'menu' && (
+  <div className="menu-management-container">
+   
+
+    {/* DISHES LIST */}
+    <div className="dishes-list-card">
+      <div className="model-header-row">
+      <h3>Current Menu Items</h3>
+      <button type="button" className='open-add-btn' onClick={()=> setShowAddForm(true)}>Add Menu</button>
+      <div className="dish-items-wrapper">
+        {menuItems.map((dish) => (
+          <div key={dish.id} className="dish-row">
+            <div className="dish-info">
+              {dish.imageUrl ? (
+                <img src={dish.imageUrl} alt={dish.name} className="dish-thumb" />
+              ) : (
+                <div className="dish-thumb-placeholder">🍲</div>
+              )}
+              <div>
+                <div className="dish-name">{dish.name}</div>
+                <div className="dish-subtext">₹{dish.price} • {dish.category}</div>
+              </div>
+            </div>
+
+            {/* SOLD OUT / IN STOCK TOGGLE BUTTON */}
+            <button
+              onClick={() => toggleStock(dish.id, dish.is_available)}
+              className={`stock-toggle-btn ${dish.is_available ? 'in-stock' : 'sold-out'}`}
+            >
+              {dish.is_available ? '🟢 IN STOCK' : '🔴 SOLD OUT'}
+            </button>
+          </div>
+        ))}
+      </div></div>
+    </div>
+
+     {/* ADD NEW DISH FORM */}
+     {showAddForm && <div className="modal-overlay">
+        <form onSubmit={handleAddDish} className="add-dish-form">
+          <div className="model-header">
+      <h3>➕ Add New Dish</h3>
+      
+      <div className="form-row">
+        <input
+          type="text"
+          placeholder="Dish Name *"
+          value={newDish.name}
+          onChange={(e) => setNewDish({ ...newDish, name: e.target.value })}
+          required
+        />
+        <input
+          type="number"
+          placeholder="Price (₹) *"
+          value={newDish.price}
+          onChange={(e) => setNewDish({ ...newDish, price: e.target.value })}
+          required
+        />
+        <select
+          value={newDish.category}
+          onChange={(e) => setNewDish({ ...newDish, category: e.target.value })}
+        >
+          <option value="Starters">Starters</option>
+          <option value="Rice">Rice</option>
+          <option value="Biryani">Biryani</option>
+          <option value="Juices">Juices</option>
+          <option value="Desserts">Desserts</option>
+        </select>
+        <select
+          value={newDish.food_type}
+          onChange={(e) => setNewDish({ ...newDish, food_type: e.target.value })}
+        >
+          <option value="veg">🟢 Veg</option>
+          <option value="non-veg">🔴 Non-Veg</option>
+        </select>
+      </div>
+
+      <div className="form-row">
+        <input
+          type="url"
+          placeholder="Image Link (https://...)"
+          value={newDish.imageUrl}
+          onChange={(e) => setNewDish({ ...newDish, imageUrl: e.target.value })}
+        />
+        <input
+          type="text"
+          placeholder="Short Description"
+          value={newDish.desc}
+          onChange={(e) => setNewDish({ ...newDish, desc: e.target.value })}
+        />
+      </div>
+      </div>
+<button className="cancel-btn" type="button" onClick={() => setShowAddForm(false)}>Cancel</button>
+      <button type="submit" className="save-dish-btn">+ Save Dish</button>
+    </form>
+      </div>
+      }
+
+  
+  </div>
+)}
+
       {/* Orders List */}
+      {activeTab === 'orders' && (
       <div className="px-5 pb-10">
         <div className="flex justify-between items-end mb-4">
           <h2 className="text-xl font-black text-gray-900 tracking-tight">
@@ -259,7 +377,7 @@ const toggleStock = (id, currentStatus) => {
             );
           })}
         </div>
-      </div>
+      </div>)}
     </div>
   );
 }
